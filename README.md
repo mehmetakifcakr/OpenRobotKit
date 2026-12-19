@@ -1,85 +1,33 @@
-# 🤖 OpenRobotKit
+# OpenRobotKit
 
-OpenRobotKit is an open-source robotics toolkit for Arduino, ESP32 and Python.
+A small Python model for trying out motor commands before writing a hardware driver.
 
-Its goal is to provide developers, students and robotics enthusiasts with reusable tools, libraries and examples for building robots faster.
+## Implemented
 
----
+[Motor](src/motor.py) stores a single value in memory. `Motor()` starts at zero, `set_speed(value)` replaces the value, and `stop()` resets it to zero. The class does not assign units or enforce a range.
 
-# 🚀 Features
+Run this from the repository root with Python 3. No packages or connected hardware are required.
 
-- Arduino utilities
-- ESP32 utilities
-- Motor control
-- PID controller
-- Sensor calibration
-- Serial communication
-- Computer vision tools
-- AI utilities
-- Robotics examples
+```sh
+python3 - <<'PY'
+from src.motor import Motor
 
----
-
-# 📦 Project Structure
-
-```
-OpenRobotKit/
-│
-├── docs/
-├── examples/
-├── src/
-├── tests/
-├── images/
-└── README.md
+motor = Motor()
+motor.set_speed(60)
+print(motor.speed)  # 60
+motor.stop()
+print(motor.speed)  # 0
+PY
 ```
 
----
+The values show the requested state only. The class sends no PWM or serial commands and reads no physical speed feedback.
 
-# 🛠 Planned Modules
+## Planned
 
-- Motor Controller
-- PID Controller
-- Ultrasonic Sensor
-- Color Sensor
-- Bluetooth Communication
-- WiFi Communication
-- Camera Module
-- OpenCV Helpers
-- YOLO Helpers
-- MQTT
+- Define speed units, permitted ranges and behavior for invalid inputs.
+- Test command sequences against a simulated driver.
+- Explore Arduino and ESP32 adapters once the interface is defined.
 
----
+Sensor calibration, PID control and computer vision are outside the current implementation.
 
-# 📚 Documentation
-
-Documentation will be expanded during development.
-
----
-
-# 🤝 Contributing
-
-Everyone is welcome to contribute to this project by submitting pull requests, reporting issues or suggesting improvements.
-
----
-
-# 📅 Roadmap
-
-- Version 0.1
-    - Project structure
-    - Documentation
-    - Examples
-
-- Version 0.5
-    - Arduino modules
-    - ESP32 modules
-
-- Version 1.0
-    - Stable release
-    - Full documentation
-    - Test coverage
-
----
-
-# 📄 License
-
-MIT License
+[MIT license](LICENSE)
